@@ -30,7 +30,7 @@ $(1)-%:
 
 tftp-$(1) $(1)-tftp:
 	@echo "Sending $$^"
-	rsync -Pavz --progress $$^ $(2):
+	@rsync -Pavz --progress $$^ $(2):
 
 $(1) run-$(1) $(1)-run: $(1)-off linux dtb tftp-$(1) $(1)-on
 
