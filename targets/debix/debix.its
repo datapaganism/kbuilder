@@ -46,7 +46,7 @@
 		};
 
 		imx219 {
-			data = /incbin/("../../objects/aarch64/debix/linux/arch/arm64/boot/dts/freescale/imx8mp-debix-model-a-csi0-imx219.dtbo");
+			data = /incbin/("../../objects/aarch64/debix/linux/arch/arm64/boot/dts/freescale/imx8mp-debix-model-a-io-csi0-imx219.dtbo");
 			type = "flat_dt";
 			arch = "arm64";
 			load = <0x43108000>;
@@ -74,7 +74,7 @@
 		};
 
 		gc2145 {
-			data = /incbin/("../../objects/aarch64/debix/linux/arch/arm64/boot/dts/freescale/imx8mp-debix-model-a-io-gc2145.dtbo");
+			data = /incbin/("../../objects/aarch64/debix/linux/arch/arm64/boot/dts/freescale/imx8mp-debix-model-a-csi0-gc2145.dtbo");
 			type = "flat_dt";
 			arch = "arm64";
 			load = <0x43108000>;

@@ -6,7 +6,7 @@ setenv root	root=/dev/nfs
 #setenv nfsroot	nfsroot=/srv/nfs/debian-bullseye/,v3,tcp
 #setenv nfsroot	nfsroot=/srv/nfs/ubuntu-base-24.10/,v3,tcp
 #setenv nfsroot	nfsroot=/srv/nfs/ubuntu-base-24.10/,v4,rsize=65536,wsize=65536,tcp
-setenv nfsroot	nfsroot=/srv/nfs/debian-bookworm/,v4,rsize=65536,wsize=65536,tcp
+setenv nfsroot	nfsroot=/srv/nfs/debian-trixie/,v4,rsize=65536,wsize=65536,tcp
 
 setenv ip	ip=dhcp
 setenv systemd	rd.systemd.show_status=false rd.udev.log_priority=3
@@ -47,8 +47,10 @@ fdt apply 46400000
 # fdt apply 46500000
 
 # Test the Debix 500a / 200a
-tftp 46500000 debix/imx8mp-debix-model-a-csi0-ov5640.dtbo
+#tftp 46500000 debix/imx8mp-debix-model-a-csi0-ov5640.dtbo
 #tftp 46500000 debix/imx8mp-debix-model-a-csi0-gc2145.dtbo
+tftp 46500000 debix/imx8mp-debix-model-a-io-csi0-imx219.dtbo
+
 fdt apply 46500000
 
 echo "Booting ..."
@@ -59,5 +61,5 @@ booti 40600000 - 46000000
 ## FIT
 #tftp 0x48000000 debix/debix.itb
 
-#echo "Booting config 0x48000000#debix-imx219.dtb"
+echo "Booting config 0x48000000#debix-imx219.dtb"
 #bootm 0x48000000#debix-gc2145.dtb
